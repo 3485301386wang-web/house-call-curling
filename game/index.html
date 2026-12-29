@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>House Call — Curling</title>
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<main id="app">
+  <section id="rink-wrap" aria-label="Curling rink">
+    <canvas id="rink" width="440" height="780"></canvas>
+    <div id="banner" class="hidden" role="status"></div>
+  </section>
+
+  <aside id="panel">
+    <header>
+      <p class="eyebrow">MAKE THE BEST CURLING GAME</p>
+      <h1>HOUSE&nbsp;CALL</h1>
+      <p class="tagline">Draw, guard, take out — and sweep it home.</p>
+    </header>
+
+    <section id="scoreboard" aria-label="Scoreboard">
+      <div class="score-head">
+        <span id="end-label">END 1 / 3</span>
+        <span id="hammer-label" title="The hammer team throws last">🔨 HAMMER: YOU</span>
+      </div>
+      <div class="team-row you">
+        <span class="team-dot red"></span>
+        <span class="team-name">YOU <small>red stones</small></span>
+        <span class="stones-left" id="stones-you" aria-label="Your stones remaining"></span>
+        <strong class="team-score" id="score-you">0</strong>
+      </div>
+      <div class="team-row ai">
+        <span class="team-dot blue"></span>
+        <span class="team-name">RIVAL AI <small>blue stones</small></span>
+        <span class="stones-left" id="stones-ai" aria-label="Rival stones remaining"></span>
+        <strong class="team-score" id="score-ai">0</strong>
+      </div>
+      <p id="turn-label">Your throw — aim with the mouse.</p>
+    </section>
+
+    <section id="controls" aria-label="Throw controls">
+      <label class="slider-row">
+        <span>Power <output id="power-out">20</output></span>
+        <input id="power" type="range" min="5" max="100" value="20" step="1">
+        <span class="slider-hints"><span>draw</span><span>takeout</span></span>
+      </label>
+      <label class="slider-row">
+        <span>Curl <output id="spin-out">+25</output></span>
+        <input id="spin" type="range" min="-100" max="100" value="25" step="1">
+        <span class="slider-hints"><span>◀ curl left</span><span>curl right ▶</span></span>
+      </label>
+      <div class="button-row">
+        <button id="throw-btn" type="button">Throw stone</button>
+        <button id="sweep-btn" type="button" disabled>🧹 Sweep! <small>hold</small></button>
+      </div>
+      <div id="sweep-meter" aria-hidden="true"><div id="sweep-fill"></div></div>
+      <p id="sweep-label">Sweeping makes the stone travel farther and curl less.</p>
+    </section>
+
+    <section id="howto">
+      <h2>How to play</h2>
+      <ol>
+        <li><strong>Aim</strong> with the mouse or ← → keys. The dotted line previews the curl.</li>
+        <li>Set <strong>power</strong> and <strong>curl</strong>, then press <strong>Throw</strong> or Space.</li>
+        <li>While your stone slides, <strong>hold Sweep</strong> (or S) to brush the ice — it runs farther and straighter.</li>
+        <li>Closest stone to the centre scores. 6 stones each, 3 ends. 🔨 = hammer (last stone).</li>
+      </ol>
+    </section>
+
+    <footer>
+      <button id="restart-btn" type="button">↺ New match</button>
+      <button id="sound-btn" type="button" aria-pressed="true">🔊 Sound on</button>
+    </footer>
+  </aside>
+</main>
+
+<script src="js/constants.js"></script>
+<script src="js/audio.js"></script>
+<script src="js/physics.js"></script>
+<script src="js/ai.js"></script>
+<script src="js/render.js"></script>
+<script src="js/game.js"></script>
+</body>
+</html>
